@@ -1,0 +1,499 @@
+/* Практична робота №8. Клінінгова компанія. Автор: Левчун Назарій, 21-ІСТ */
+
+/* 1. Змінні та базові стилі */
+:root {
+  --main: #0e7c8f;
+  --main-dark: #095c6b;
+  --accent: #ffb703;
+  --bg: #f4fafb;
+  --text: #22333b;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+/* 2. Шапка – Flexbox */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--main);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--main);
+}
+
+/* 3. Кнопки */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--main);
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--main-dark);
+}
+
+.btn-light {
+  background: var(--accent);
+  color: #222;
+}
+
+.btn-light:hover {
+  background: #e6a300;
+}
+
+/* 4. Головний екран – Flexbox */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 65vh;
+  padding: 40px 20px;
+  color: #fff;
+  background: linear-gradient(rgba(5, 60, 75, 0.5), rgba(5, 60, 75, 0.6)), url("images/hero.jpg") center / cover;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 5. Секції */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px 20px;
+}
+
+.section h2 {
+  font-size: 2rem;
+  color: var(--main-dark);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* 6. Види прибирання – Grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+  border-top: 4px solid var(--main);
+}
+
+.card svg {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  fill: none;
+  stroke: var(--main);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.card h3 {
+  margin-bottom: 6px;
+}
+
+/* 7. Прайс – Grid + Flexbox */
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px;
+  background: var(--card);
+  border: 2px solid #d5e8ec;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.plan ul {
+  list-style: none;
+  flex: 1;
+}
+
+.plan li {
+  padding: 6px 0;
+  border-bottom: 1px dashed #d5e8ec;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--main);
+}
+
+.price small {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 400;
+}
+
+.featured {
+  border-color: var(--main);
+  box-shadow: 0 8px 24px rgba(14, 124, 143, 0.25);
+  transform: translateY(-8px);
+}
+
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 16px;
+  background: var(--accent);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.table-title {
+  margin: 36px 0 12px;
+  text-align: center;
+}
+
+.table {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: var(--card);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.table th,
+.table td {
+  padding: 12px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e1eef1;
+}
+
+.table th {
+  background: var(--main);
+  color: #fff;
+}
+
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+}
+
+.table tbody tr:hover {
+  background: #eef7f9;
+}
+
+/* 8. Відгуки – Grid + Flexbox */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review {
+  background: var(--card);
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--main);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.author strong,
+.stars {
+  display: block;
+}
+
+.stars {
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+/* 8a. Калькулятор (JavaScript) */
+.calc {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+}
+
+.calc-form,
+.calc-result,
+.review-form {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calc-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.calc-form input[type="number"],
+.calc-form select,
+.review-form input,
+.review-form select,
+.review-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #b9d3d9;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.calc-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #b9d3d9;
+  border-radius: 6px;
+}
+
+.calc-form .check {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+}
+
+.calc-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--main);
+  color: #fff;
+}
+
+.total {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.calc-note {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.calc-result.error {
+  background: #b3261e;
+}
+
+.plan.selected {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(255, 183, 3, 0.45);
+}
+
+/* 8b. Форма відгуку та кнопка «нагору» */
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.review-row {
+  display: flex;
+  gap: 12px;
+}
+
+.review-row input {
+  flex: 1;
+}
+
+.form-error {
+  min-height: 1.2em;
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.review-form .btn {
+  align-self: flex-start;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.review.new {
+  border: 2px solid var(--accent);
+}
+
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--main);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.to-top[hidden] {
+  display: none;
+}
+
+/* 9. Заклик до дії та підвал */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 60px;
+  padding: 50px 20px;
+  text-align: center;
+  color: #fff;
+  background: var(--main);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 22px 40px;
+  background: #0b3c46;
+  color: #c5dde2;
+}
+
+/* 10. Адаптивність: планшет */
+@media (max-width: 900px) {
+  .header { padding: 12px 20px; }
+  .hero h1 { font-size: 2.3rem; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .prices { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .featured { transform: none; }
+  .reviews { grid-template-columns: 1fr; }
+  .calc { grid-template-columns: 1fr; }
+}
+
+/* 11. Адаптивність: телефон */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    font-size: 0.9rem;
+  }
+  .hero { min-height: 60vh; }
+  .hero h1 { font-size: 1.8rem; }
+  .section { padding: 40px 16px 10px; }
+  .cards { grid-template-columns: 1fr; }
+  .review-row { flex-direction: column; }
+  .footer { flex-direction: column; text-align: center; padding: 20px; }
+}
